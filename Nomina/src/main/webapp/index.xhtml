@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      lang="es">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Nomina</title>
+    <h:outputStylesheet library="css" name="estilo.css"/>
+</h:head>
+<h:body>
+    <main class="app-shell">
+        <section class="hero-band">
+            <div>
+                <p class="eyebrow"> Corporation Technology</p>
+                <h1>Centro de nomina</h1>
+                <p class="hero-copy">Calcula salario por dias, deducciones, auxilio de transporte y neto a pagar.</p>
+            </div>
+            <h:form styleClass="top-actions">
+                <h:commandButton value="Ver registros" action="#{nominaBean.verLista}" styleClass="button secondary"/>
+            </h:form>
+        </section>
+
+        <section class="workspace two-column">
+            <h:form id="nominaForm" styleClass="panel form-panel">
+                <div class="panel-heading">
+                    <p class="section-kicker">Registro</p>
+                    <h2>Datos del empleado</h2>
+                </div>
+
+                <h:messages globalOnly="true" layout="list" styleClass="messages"/>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <h:outputLabel for="nombre" value="Nombre completo"/>
+                        <h:inputText id="nombre"
+                                     value="#{nominaBean.formulario.nombre}"
+                                     required="true"
+                                     requiredMessage="El nombre es obligatorio."
+                                     maxlength="80"
+                                     styleClass="input"/>
+                        <h:message for="nombre" styleClass="field-error"/>
+                    </div>
+
+                    <div class="field">
+                        <h:outputLabel for="identificacion" value="Identificacion"/>
+                        <h:inputText id="identificacion"
+                                     value="#{nominaBean.formulario.identificacion}"
+                                     required="true"
+                                     requiredMessage="La identificacion es obligatoria."
+                                     maxlength="30"
+                                     styleClass="input"/>
+                        <h:message for="identificacion" styleClass="field-error"/>
+                    </div>
+
+                    <div class="field">
+                        <h:outputLabel for="salario" value="Salario basico mensual"/>
+                        <h:inputText id="salario"
+                                     value="#{nominaBean.formulario.salarioBasico}"
+                                     required="true"
+                                     requiredMessage="El salario basico es obligatorio."
+                                     converterMessage="Ingresa un salario valido."
+                                     styleClass="input">
+                            <f:validateDoubleRange minimum="1"/>
+                        </h:inputText>
+                        <h:message for="salario" styleClass="field-error"/>
+                    </div>
+
+                    <div class="field">
+                        <h:outputLabel for="comision" value="Comision"/>
+                        <h:inputText id="comision"
+                                     value="#{nominaBean.formulario.comision}"
+                                     converterMessage="Ingresa una comision valida."
+                                     styleClass="input">
+                            <f:validateDoubleRange minimum="0"/>
+                        </h:inputText>
+                        <h:message for="comision" styleClass="field-error"/>
+                    </div>
+
+                    <div class="field full">
+                        <h:outputLabel for="dias" value="Dias trabajados"/>
+                        <h:inputText id="dias"
+                                     value="#{nominaBean.formulario.diasTrabajados}"
+                                     required="true"
+                                     requiredMessage="Los dias trabajados son obligatorios."
+                                     converterMessage="Ingresa un numero de dias valido."
+                                     styleClass="input">
+                            <f:validateLongRange minimum="1" maximum="30"/>
+                        </h:inputText>
+                        <h:message for="dias" styleClass="field-error"/>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <h:commandButton value="Calcular nomina" action="#{nominaBean.calcular}" styleClass="button primary"/>
+                    <h:commandButton value="Limpiar historial"
+                                     action="#{nominaBean.limpiarHistorial}"
+                                     styleClass="button ghost"
+                                     rendered="#{nominaBean.tieneRegistros}"/>
+                </div>
+            </h:form>
+
+            <aside class="panel summary-panel">
+                <p class="section-kicker">Estado</p>
+                <h2>Operacion actual</h2>
+                <div class="metric">
+                    <span>Registros en sesion</span>
+                    <strong>#{nominaBean.totalRegistros}</strong>
+                </div>
+                <div class="metric">
+                    <span>Total neto calculado</span>
+                    <strong>
+                        $<h:outputText value="#{nominaBean.totalNomina}">
+                            <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                        </h:outputText>
+                    </strong>
+                </div>
+                <p class="note">La informacion vive en la sesion del navegador. No requiere base de datos ni credenciales externas.</p>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        Andres Felipe Malagon Guzman | Programación Avanzada | 302 
+    </footer>
+</h:body>
+</html>

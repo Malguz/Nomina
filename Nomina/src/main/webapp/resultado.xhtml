@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      lang="es">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Resultado |  Nomina</title>
+    <h:outputStylesheet library="css" name="estilo.css"/>
+</h:head>
+<h:body>
+    <main class="app-shell">
+        <section class="hero-band compact">
+            <div>
+                <p class="eyebrow"> Corporation Technology</p>
+                <h1>Resultado de nomina</h1>
+            </div>
+            <h:form styleClass="top-actions">
+                <h:commandButton value="Nuevo calculo" action="#{nominaBean.nuevo}" styleClass="button secondary"/>
+                <h:commandButton value="Ver registros" action="#{nominaBean.verLista}" styleClass="button secondary"/>
+            </h:form>
+        </section>
+
+        <section class="workspace">
+            <h:panelGroup layout="block" styleClass="panel empty-state" rendered="#{not nominaBean.tieneResultado}">
+                <h2>No hay un resultado activo</h2>
+                <p>Registra un empleado para generar el calculo de nomina.</p>
+                <h:form>
+                    <h:commandButton value="Ir al formulario" action="#{nominaBean.nuevo}" styleClass="button primary"/>
+                </h:form>
+            </h:panelGroup>
+
+            <h:panelGroup layout="block" styleClass="panel result-panel" rendered="#{nominaBean.tieneResultado}">
+                <div class="panel-heading">
+                    <p class="section-kicker">Comprobante</p>
+                    <h2>#{nominaBean.resultadoActual.nombre}</h2>
+                    <span class="muted">ID #{nominaBean.resultadoActual.identificacion}</span>
+                </div>
+
+                <div class="result-grid">
+                    <div class="metric">
+                        <span>Salario basico</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.salarioBasico}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                    <div class="metric">
+                        <span>Dias trabajados</span>
+                        <strong>#{nominaBean.resultadoActual.diasTrabajados}</strong>
+                    </div>
+                    <div class="metric">
+                        <span>Salario por dias</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.salarioPorDias}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                    <div class="metric">
+                        <span>Auxilio transporte</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.auxilioTransporte}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                    <div class="metric">
+                        <span>Salud</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.descuentoSalud}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                    <div class="metric">
+                        <span>Pension</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.descuentoPension}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                    <div class="metric">
+                        <span>Comision</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.comision}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                    <div class="metric">
+                        <span>Total deducciones</span>
+                        <strong>
+                            $<h:outputText value="#{nominaBean.resultadoActual.totalDeducciones}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="net-pay">
+                    <span>Neto a pagar</span>
+                    <strong>
+                        $<h:outputText value="#{nominaBean.resultadoActual.netoPagar}">
+                            <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                        </h:outputText>
+                    </strong>
+                </div>
+            </h:panelGroup>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        Andres Felipe Malagon Guzman | Programación Avanzada | 302 
+    </footer>
+</h:body>
+</html>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      lang="es">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Registros |  Nomina</title>
+    <h:outputStylesheet library="css" name="estilo.css"/>
+</h:head>
+<h:body>
+    <main class="app-shell">
+        <section class="hero-band compact">
+            <div>
+                <p class="eyebrow"> Corporation Technology</p>
+                <h1>Registros de nomina</h1>
+            </div>
+            <h:form styleClass="top-actions">
+                <h:commandButton value="Nuevo calculo" action="#{nominaBean.nuevo}" styleClass="button secondary"/>
+                <h:commandButton value="Limpiar historial"
+                                 action="#{nominaBean.limpiarHistorial}"
+                                 styleClass="button danger"
+                                 rendered="#{nominaBean.tieneRegistros}"/>
+            </h:form>
+        </section>
+
+        <section class="workspace">
+            <h:panelGroup layout="block" styleClass="panel empty-state" rendered="#{not nominaBean.tieneRegistros}">
+                <h2>No hay registros todavia</h2>
+                <p>Cuando calcules una nomina, aparecera aqui durante la sesion actual.</p>
+                <h:form>
+                    <h:commandButton value="Registrar empleado" action="#{nominaBean.nuevo}" styleClass="button primary"/>
+                </h:form>
+            </h:panelGroup>
+
+            <h:panelGroup layout="block" styleClass="panel table-panel" rendered="#{nominaBean.tieneRegistros}">
+                <div class="panel-heading horizontal">
+                    <div>
+                        <p class="section-kicker">Historial</p>
+                        <h2>#{nominaBean.totalRegistros} registros en sesion</h2>
+                    </div>
+                    <div class="total-pill">
+                        Total neto:
+                        $<h:outputText value="#{nominaBean.totalNomina}">
+                            <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                        </h:outputText>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <h:dataTable value="#{nominaBean.registros}" var="r"
+                                 styleClass="data-table"
+                                 headerClass="data-header"
+                                 rowClasses="row-a,row-b">
+                        <h:column>
+                            <f:facet name="header">Fecha</f:facet>
+                            #{r.fechaRegistroTexto}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Empleado</f:facet>
+                            #{r.nombre}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">ID</f:facet>
+                            #{r.identificacion}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Dias</f:facet>
+                            #{r.diasTrabajados}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Salario dias</f:facet>
+                            $<h:outputText value="#{r.salarioPorDias}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Auxilio</f:facet>
+                            $<h:outputText value="#{r.auxilioTransporte}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Deducciones</f:facet>
+                            $<h:outputText value="#{r.totalDeducciones}">
+                                <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Neto</f:facet>
+                            <strong>
+                                $<h:outputText value="#{r.netoPagar}">
+                                    <f:convertNumber groupingUsed="true" maxFractionDigits="2"/>
+                                </h:outputText>
+                            </strong>
+                        </h:column>
+                    </h:dataTable>
+                </div>
+            </h:panelGroup>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        Andres Felipe Malagon Guzman | Programación Avanzada | 302 
+    </footer>
+</h:body>
+</html>
